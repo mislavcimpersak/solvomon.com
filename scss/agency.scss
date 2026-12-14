@@ -3,6 +3,8 @@
  * Copyright 2013-2020 Start Bootstrap
  * Licensed under MIT (https://github.com/BlackrockDigital/startbootstrap-agency/blob/master/LICENSE)
  */
+// Fonts
+@use "fonts";
 // Bootstrap 5 adjustments
 @use "bootstrap";
 // Global CSS
@@ -16,3 +18,4 @@
 @use "team";
 @use "contact";
 @use "footer";
+@use "cookie-consent";

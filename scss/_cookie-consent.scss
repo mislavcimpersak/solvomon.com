@@ -1,0 +1,53 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Cookie consent banner, fixed to the bottom of the screen
+.cookie-consent {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 10px 15px;
+  font-size: 14px;
+  color: $white;
+  background-color: $black;
+  &[hidden] {
+    display: none;
+  }
+  p {
+    margin: 0;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .cookie-consent-buttons {
+    display: flex;
+    gap: 8px;
+  }
+  .btn {
+    min-width: 90px;
+    color: $gray-800;
+    border: 0;
+    @include heading-font;
+  }
+  .btn-light:hover,
+  .btn-light:focus {
+    color: $gray-800;
+    background-color: $gray-300;
+  }
+}
+
+// "Cookie settings" in the footer reopens the banner
+footer .cookie-settings {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+}
