@@ -3,7 +3,11 @@
     "name": "startbootstrap-agency",
     "version": "5.2.1",
     "scripts": {
-        "start": "node_modules/.bin/gulp watch"
+        "vendor": "node scripts/vendor.mjs",
+        "css": "sass --no-source-map --style=expanded scss/agency.scss css/agency.css && sass --no-source-map --style=compressed scss/agency.scss css/agency.min.css",
+        "js": "terser js/agency.js --compress --mangle --comments /^!/ --output js/agency.min.js && terser js/contact_me.js --compress --mangle --comments /^!/ --output js/contact_me.min.js",
+        "build": "npm run vendor && npm run css && npm run js",
+        "start": "node scripts/dev.mjs"
     },
     "description": "Agency is a one page HTML theme for Bootstrap.",
     "keywords": [
@@ -29,22 +33,12 @@
         "url": "https://github.com/BlackrockDigital/startbootstrap-agency.git"
     },
     "dependencies": {
-        "@fortawesome/fontawesome-free": "5.15.1",
-        "bootstrap": "4.5.2",
-        "jquery": "3.5.1",
-        "jquery.easing": "^1.4.1"
+        "@fortawesome/fontawesome-free": "7.3.1",
+        "bootstrap": "5.3.9"
     },
     "devDependencies": {
-        "browser-sync": "2.29.3",
-        "del": "6.0.0",
-        "gulp": "4.0.2",
-        "gulp-autoprefixer": "8.0.0",
-        "gulp-clean-css": "4.3.0",
-        "gulp-header": "2.0.9",
-        "gulp-plumber": "^1.2.1",
-        "gulp-rename": "2.0.0",
-        "gulp-sass": "4.1.0",
-        "gulp-uglify": "3.0.2",
-        "merge-stream": "2.0.0"
+        "browser-sync": "3.0.4",
+        "sass": "1.109.0",
+        "terser": "5.51.4"
     }
 }

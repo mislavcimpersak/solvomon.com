@@ -1,42 +1,72 @@
-(function($) {
+/*!
+ * Start Bootstrap - Agency v5.2.1 (https://startbootstrap.com/template-overviews/agency)
+ * Copyright 2013-2020 Start Bootstrap
+ * Licensed under MIT (https://github.com/BlackrockDigital/startbootstrap-agency/blob/master/LICENSE)
+ */
+(function() {
   "use strict"; // Start of use strict
 
-  // Smooth scrolling using jQuery easing
-  $('a.js-scroll-trigger[href*="#"]:not([href="#"])').click(function() {
-    if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
-      var target = $(this.hash);
-      target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
-      if (target.length) {
-        $('html, body').animate({
-          scrollTop: (target.offset().top - 54)
-        }, 1000, "easeInOutExpo");
-        return false;
+  var mainNav = document.getElementById("mainNav");
+  var navbarCollapse = document.getElementById("navbarResponsive");
+  var navOffset = 54;
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Smooth scrolling to page sections, leaving room for the fixed navbar
+  document.querySelectorAll('a.js-scroll-trigger[href^="#"]:not([href="#"])').forEach(function(link) {
+    link.addEventListener("click", function(event) {
+      var target = document.getElementById(link.hash.slice(1));
+      if (!target) {
+        return;
       }
+      event.preventDefault();
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.scrollY - navOffset,
+        behavior: reducedMotion.matches ? "auto" : "smooth"
+      });
+      // Closes responsive menu when a scroll trigger link is clicked
+      if (navbarCollapse.classList.contains("show")) {
+        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
+      }
+    });
+  });
+
+  // Scrollspy: highlight the menu item of the section in view
+  var spyOffset = 56;
+  var spyLinks = Array.prototype.slice.call(navbarCollapse.querySelectorAll(".nav-link"));
+  var spySections = spyLinks.map(function(link) {
+    return document.getElementById(link.hash.slice(1));
+  });
+  var scrollspy = function() {
+    var scrollTop = window.scrollY + spyOffset;
+    var maxScroll = spyOffset + document.documentElement.scrollHeight - window.innerHeight;
+    var active = -1;
+    if (scrollTop >= maxScroll) {
+      active = spySections.length - 1;
+    } else {
+      spySections.forEach(function(section, i) {
+        if (scrollTop >= section.getBoundingClientRect().top + window.scrollY) {
+          active = i;
+        }
+      });
     }
-  });
-
-  // Closes responsive menu when a scroll trigger link is clicked
-  $('.js-scroll-trigger').click(function() {
-    $('.navbar-collapse').collapse('hide');
-  });
-
-  // Activate scrollspy to add active class to navbar items on scroll
-  $('body').scrollspy({
-    target: '#mainNav',
-    offset: 56
-  });
+    spyLinks.forEach(function(link, i) {
+      link.classList.toggle("active", i === active);
+    });
+  };
 
   // Collapse Navbar
-  var navbarCollapse = function() {
-    if ($("#mainNav").offset().top > 100) {
-      $("#mainNav").addClass("navbar-shrink");
-    } else {
-      $("#mainNav").removeClass("navbar-shrink");
-    }
+  var navbarShrink = function() {
+    mainNav.classList.toggle("navbar-shrink", window.scrollY > 100);
+  };
+
+  var onScroll = function() {
+    navbarShrink();
+    scrollspy();
   };
   // Collapse now if page is not at top
-  navbarCollapse();
+  onScroll();
   // Collapse the navbar when page is scrolled
-  $(window).scroll(navbarCollapse);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", scrollspy, { passive: true });
 
-})(jQuery); // End of use strict
+})(); // End of use strict
