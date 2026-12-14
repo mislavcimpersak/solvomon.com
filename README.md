@@ -22,16 +22,16 @@ install required packages:
 npm install
 ```
 
-and run live reloading dev server with _gulp_:
+and run live reloading dev server:
 
 ```
-gulp watch
+npm start
 ```
 
-### Gulp Cheatsheet
+### npm scripts
 
-- `gulp` the default task that builds everything
-- `gulp watch` browserSync opens the project in your default browser and live reloads when changes are made
-- `gulp css` compiles SCSS files into CSS and minifies the compiled CSS
-- `gulp js` minifies the themes JS file
-- `gulp vendor` copies dependencies from node_modules to the vendor directory
+- `npm run build` builds everything (this is what Netlify runs)
+- `npm start` builds, then serves the site on http://localhost:3000 and live reloads when SCSS or HTML changes
+- `npm run css` compiles SCSS files into `css/agency.css` and `css/agency.min.css`
+- `npm run js` minifies the theme's JS files
+- `npm run vendor` copies Bootstrap and Font Awesome from node_modules to the vendor directory

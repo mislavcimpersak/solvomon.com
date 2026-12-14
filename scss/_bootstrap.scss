@@ -1,0 +1,60 @@
+@use "variables" as *;
+
+
+// Bootstrap 5 defaults that differ from Bootstrap 4, kept at their Bootstrap 4 values
+
+// 30px grid gutters, and no wider container on screens of 1400px and up
+.container,
+.row {
+  --bs-gutter-x: 30px;
+}
+
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1140px;
+  }
+}
+
+// Corner radius of form fields and buttons
+:root {
+  --bs-border-radius: .25rem;
+}
+
+// Links are not underlined
+a {
+  text-decoration: none;
+}
+
+// Lists keep the browser's default indent
+ol,
+ul {
+  padding-left: 40px;
+}
+
+// Menu button focus: no ring after a tap, the browser's focus ring for keyboard users
+#mainNav .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+#mainNav .navbar-toggler:focus-visible {
+  outline: 1px dotted;
+  outline: 5px auto -webkit-focus-ring-color;
+}
+
+// Navbar side padding; the collapsed menu lines up with the navbar edge
+.navbar {
+  --bs-navbar-padding-x: 1rem;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-expand-lg > .container {
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+// Text typed into form fields
+.form-control,
+.form-control:focus {
+  color: $gray-700;
+}

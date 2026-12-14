@@ -1,14 +1,18 @@
-// Core variables and mixins
-@import "variables.scss";
-@import "mixins.scss";
+/*!
+ * Start Bootstrap - Agency v5.2.1 (https://startbootstrap.com/template-overviews/agency)
+ * Copyright 2013-2020 Start Bootstrap
+ * Licensed under MIT (https://github.com/BlackrockDigital/startbootstrap-agency/blob/master/LICENSE)
+ */
+// Bootstrap 5 adjustments
+@use "bootstrap";
 // Global CSS
-@import "global.scss";
+@use "global";
 // Components
-@import "navbar.scss";
-@import "masthead.scss";
-@import "services.scss";
-@import "portfolio.scss";
-@import "timeline.scss";
-@import "team.scss";
-@import "contact.scss";
-@import "footer.scss";
+@use "navbar";
+@use "masthead";
+@use "services";
+@use "portfolio";
+@use "timeline";
+@use "team";
+@use "contact";
+@use "footer";
