@@ -31,7 +31,7 @@ npm start
 ### npm scripts
 
 - `npm run build` builds everything (this is what Netlify runs)
-- `npm start` builds, then serves the site on http://localhost:3000 and live reloads when SCSS or HTML changes
+- `npm start` builds, then serves the site on http://localhost:3000, rebuilds CSS and JS when SCSS or JS changes, and live reloads the browser
 - `npm run css` compiles SCSS files into `css/agency.css` and `css/agency.min.css`
 - `npm run js` minifies the theme's JS files
 - `npm run vendor` copies Bootstrap and Font Awesome from node_modules to the vendor directory

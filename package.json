@@ -7,9 +7,7 @@
         "css": "sass --no-source-map --style=expanded scss/agency.scss css/agency.css && sass --no-source-map --style=compressed scss/agency.scss css/agency.min.css",
         "js": "terser js/agency.js --compress --mangle --comments /^!/ --output js/agency.min.js && terser js/contact_me.js --compress --mangle --comments /^!/ --output js/contact_me.min.js",
         "build": "npm run vendor && npm run css && npm run js",
-        "watch": "sass --no-source-map --style=compressed --watch scss/agency.scss:css/agency.min.css",
-        "serve": "browser-sync start --server --port 3000 --files index.html css/agency.min.css \"js/*.min.js\"",
-        "start": "npm run build && (npm run watch & npm run serve)"
+        "start": "node scripts/dev.mjs"
     },
     "description": "Agency is a one page HTML theme for Bootstrap.",
     "keywords": [

@@ -41,6 +41,12 @@ ul {
   outline: 5px auto -webkit-focus-ring-color;
 }
 
+// Menu links: the browser's focus ring for keyboard users, not Bootstrap's faint glow
+.nav-link:focus-visible {
+  box-shadow: none;
+  outline: revert;
+}
+
 // Navbar side padding; the collapsed menu lines up with the navbar edge
 .navbar {
   --bs-navbar-padding-x: 1rem;
