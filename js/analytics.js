@@ -2,7 +2,7 @@
 (function() {
   "use strict";
 
-  var measurementId = "G-XXXXXXXXXX";
+  var measurementId = "G-PJ2H6HB3WY";
 
   var tag = document.createElement("script");
   tag.async = true;
