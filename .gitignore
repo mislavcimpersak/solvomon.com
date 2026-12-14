@@ -1,1 +1,7 @@
 node_modules
+# Built by `npm run build` (Netlify runs it on every deploy)
+vendor/
+css/agency.css
+css/agency.min.css
+js/agency.min.js
+js/contact_me.min.js

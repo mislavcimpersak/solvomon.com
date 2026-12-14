@@ -16,7 +16,7 @@ ID = "solvomon"
         default-src https: 'self';
         font-src 'self' data: fonts.googleapis.com fonts.gstatic.com;
         style-src 'self' 'unsafe-inline' data: fonts.googleapis.com fonts.gstatic.com;
-        script-src 'self' 'unsafe-eval' 'unsafe-inline' www.googletagmanager.com tagmanager.google.com www.google-analytics.com;
+        script-src 'self' https://*.googletagmanager.com;
         """
     Feature-Policy = """
         accelerometer 'none';

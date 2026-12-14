@@ -1,0 +1,12 @@
+# One monthly PR with all minor and patch updates; each major update gets its own PR.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
