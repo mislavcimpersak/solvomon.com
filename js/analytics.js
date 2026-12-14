@@ -1,10 +1,10 @@
-// Google Analytics 4, loaded only after the visitor accepts analytics cookies in the consent banner.
+// Google Analytics 4, loaded only after the visitor accepts cookies in the consent banner.
 // Loaded from a file, not inline, so the CSP needs no 'unsafe-inline' for scripts.
 (function() {
   "use strict";
 
   var measurementId = "G-PJ2H6HB3WY";
-  var storageKey = "analytics-consent";
+  var storageKey = "cookie-consent";
   var banner = document.getElementById("cookieConsent");
   var settingsButton = document.getElementById("cookieSettings");
   var loaded = false;
