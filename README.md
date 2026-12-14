@@ -30,7 +30,7 @@ npm start
 
 ### npm scripts
 
-- `npm run build` builds everything (this is what Netlify runs)
+- `npm run build` builds everything (this is what Netlify runs). The built CSS and JS and `vendor/` are not committed, so run it after cloning.
 - `npm start` builds, then serves the site on http://localhost:3000, rebuilds CSS and JS when SCSS or JS changes, and live reloads the browser
 - `npm run css` compiles SCSS files into `css/agency.css` and `css/agency.min.css`
 - `npm run js` minifies the theme's JS files
