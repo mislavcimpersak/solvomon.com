@@ -38,7 +38,7 @@
     },
     "devDependencies": {
         "browser-sync": "3.0.4",
-        "sass": "1.109.0",
+        "sass": "2.3.0",
         "terser": "5.51.4"
     }
 }
